@@ -1,3 +1,5 @@
+# site_url / repo_url / site_name 在部署时由 workflow 按仓库自动覆盖；
+# 如需固定网址，可在 GitHub 仓库 Variables 中设置 SITE_URL / REPO_URL / SITE_NAME。
 site_name: 数据科学与数字人文
 site_url: https://dsdh-ar.github.io/DSDH/
 repo_url: https://github.com/DSDH-ar/DSDH
@@ -36,6 +38,12 @@ nav:
       - 第 11 章　生成式 AI: 教材/ch11.html
       - 第 12 章　AI 前沿: 教材/ch12.html
       - 第 13 章　综合项目: 教材/ch13.html
+      - DH 资源索引: 教材/资源索引.html
+  - 课程项目池:
+      - 数据卡模板: 课程项目池/数据卡模板.md
+      - 授权说明: 课程项目池/授权说明.md
+      - 六维对照表模板: 文本处理系列实验/六维对照表模板.md
+      - 轨迹与把关表模板: 文本处理系列实验/轨迹与把关表模板.md
   - 课堂游戏: games.md
 
 markdown_extensions:

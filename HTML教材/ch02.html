@@ -42,12 +42,13 @@
 <a href="#s25">2.5　合规获取：许可、敏感度与一条红线</a>
 <a href="#s26">2.6　课堂练习：数据审计</a>
 <a href="#s27">2.7　课堂练习：数据护照</a>
-<a href="#s28">2.8　本章小结与思考</a>
-<a href="#s29">2.9　学术前沿：国际与中文核心期刊文献</a>
+<a href="#s28">2.8　数据基础设施：让别人能复用你的数据</a>
+<a href="#s29">2.9　本章小结与思考</a>
+<a href="#s210">2.10　学术前沿：国际与中文核心期刊文献</a>
   </aside>
   <main class="content">
 <h1>第 2 章　　人文数据的类型与获取</h1>
-<div class="callout quote" id="lead"><p><b>学习目标</b>：完成本章后，你应能<br>（1）区分人文数据的五种主要类型与三种结构化程度；<br>（2）说出至少三个可公开获取的开放人文数据门户/仓储，并解释"原生数字"与"数字化副本"的差异；<br>（3）用"来源谱系 + 许可 + 敏感度"三步法评估一份数据的可取用性；<br>（4）独立完成第一次合规数据获取——从一个开放门户取回一份真实数据集，并完成一张数据审计表。</p></div>
+<div class="callout quote" id="lead"><p><b>学习目标</b>：完成本章后，你应能<br>（1）区分人文数据的五种主要类型与三种结构化程度；<br>（2）说出至少三个可公开获取的开放人文数据门户/仓储，并解释"原生数字"与"数字化副本"的差异；<br>（3）用"来源谱系 + 许可 + 敏感度"三步法评估一份数据的可取用性；<br>（4）独立完成第一次合规数据获取——从一个开放门户取回一份真实数据集，并完成一张数据审计表；<br>（5）说清元数据、TEI、IIIF、关联数据与持久化标识各自解决什么问题，并能给一份数据写出可被引用的数据卡。</p></div>
 <h3 class="sec-h" id="s20">2.0 思政导入</h3>
 <div class="callout quote"><p><b>数据要素</b>：数据已成为与土地、资本并列的<b>生产要素</b>，也是国家竞争力与安全的组成部分。获取人文数据时，既要善用开放资源，也要守住<b>数据主权与个人尊严</b>的边界——不抓取受保护的敏感数据，不将国家与文化数据置于无防护的风险中。自主、合规、负责任地取数，是新时代研究者应有的家国担当。</p></div>
 <div class="callout quote"><p><b>数据边界</b>：可参照《数据库系统原理》（北京交通大学）课程思政的“家国情怀”导向，与人工智能伦理研究中“数据隐私保护”（韩燕霞，基于联合国教科文组织等 5 个国际文件比较）的素养维度——取数须守住国家与个人的数据边界。</p></div>
@@ -91,12 +92,25 @@
 <div class="callout quote"><p><b>小练习 2.1（数据审计）</b>：从下列门户任选其一（推荐 Zenodo / Figshare / CTP / CHGIS），取回一个你感兴趣的数据集，填写下面的审计表：</p><p>1. <b>著录</b>：标题、来源门户、许可协议、文件格式、字段说明、数据规模；</p><p>2. <b>归类</b>：它属于 2.2 的哪一类？结构化程度（2.3）？来源谱系（2.4）？</p><p>3. <b>评估</b>：能否合规取用？有无敏感项？若用于课程作业，能改编/再分发吗？</p><p>| 审计项 | 内容 |</p><p>|---|---|</p><p>| 数据集名称 |  |</p><p>| 来源门户 / 仓储 |  |</p><p>| 许可协议 |  |</p><p>| 文件格式 |  |</p><p>| 数据类型（2.2） | 文本 / 图像 / 时空 / 关系 / 结构化 |</p><p>| 结构化程度（2.3） | 结构化 / 半结构化 / 非结构化 |</p><p>| 来源谱系（2.4） | 原生数字 / 数字化副本 / 衍生数据 |</p><p>| 敏感度提示 | 是否涉在世个人/社群？ |</p><p>| 可取用性结论 | 可取用 / 需授权 / 不可取用 |</p><p><b>进阶（可选）</b>：第1章 V2.1 已给你一段 OpenAlex 检索代码。把它改成检索 "cultural heritage open data"，导出前 10 篇，看其中哪些附有可下载数据集——体会"文献 → 数据"的链路。本章 V2.1 文献里那些 <code>openmeteo</code>、<code>VancouvR</code>、<code>cbsodataR</code> 等 R 包，正是"用 API 直取开放数据"的现成范例。</p></div>
 <h3 class="sec-h" id="s27">2.7 课堂练习：为一份数据写“数据护照”</h3>
 <ul><li><b>目标</b>：给你在 2.6 取回的真实数据，补一份说明它“从哪来、能不能用”的数据卡片。</li><li><b>步骤</b>：<ol><li>列出每个字段名与含义（data dictionary）；</li><li>标注每个字段的来源与获取日期；</li><li>用“公开 / 受限 / 敏感”三档标注敏感度；</li><li>写一句合规结论（能否在教学中使用）；</li><li>用表格呈现上述信息。</li></ol></li><li><b>工具</b>：Markdown 表格或任意表格软件。</li><li><b>产出</b>：一张数据护照表。</li><li><b>评价量规</b>：字段齐全（30%）、敏感度标注合理（40%）、合规结论有据（30%）。</li></ul>
-<h3 class="sec-h" id="s28">2.8 本章小结与思考</h3>
+<h3 class="sec-h" id="s28">2.8 数据基础设施：让别人能复用你的数据</h3>
+<p>取到数据只是第一步。伯尔尼、鲁汶、博洛尼亚等校把<b>数据与元数据</b>放进必修或核心选修，原因很实际：一份数据如果没有著录标准、没有稳定标识、没有说明它如何生成，别人就无法复核、无法引用，你的项目也只能在答辩墙上停一年。这就是本章要补的第三层能力——<b>数据基础设施</b>。它不要求你会写复杂代码，只要求你愿意把数据"交代清楚"。</p>
+<table class="gtable"><thead><tr><th>基础设施</th><th>解决什么问题</th><th>在本课怎么用（零基础入口）</th></tr></thead><tbody>
+<tr><td><b>元数据标准</b>（Dublin Core、EAD、数据卡）</td><td>别人能不能搜到、看懂、判定权利？</td><td>把 2.7 的"数据护照"升级为正式数据卡：标题、 creator、年份、来源、许可、版本、引用格式</td></tr>
+<tr><td><b>TEI / XML</b></td><td>文本里的人名、地名、时间能不能被机器定位？</td><td>取一段方志条目，给 5 处人物／地点／日期加上 <code>&lt;persName&gt;</code>、<code>&lt;placeName&gt;</code>、<code>&lt;date&gt;</code> 标记，只读不改原件</td></tr>
+<tr><td><b>IIIF</b></td><td>高清图像能否跨机构按区域取用，而不必下载整幅？</td><td>在古籍／碑帖平台找到 IIIF 播放器，观察它如何缩放、切片与给出清单（manifest）</td></tr>
+<tr><td><b>关联数据</b>（RDF、Wikidata）</td><td>不同库里的同名人物、异地同名如何区分并连起来？</td><td>查一个方志人物在 Wikidata 有无条目，比较"文本里的他"与"知识库里的他"差在哪</td></tr>
+<tr><td><b>持久化标识</b>（DOI、ARK、Handle）</td><td>数据有没有一个不会失效、能被引用和计数的地址？</td><td>在 Zenodo 或 Journal of Open Humanities Data 找一条带 DOI 的数据论文，照抄它的引用格式</td></tr>
+<tr><td><b>FAIR / CARE 原则</b></td><td>数据与社群的权益怎么同时被尊重？</td><td>用 FAIR（可发现、可访问、可互操作、可复用）与 CARE（社群控制权、责任、伦理）逐项自查</td></tr>
+</tbody></table>
+<div class="callout quote"><p><b>三条承诺的接口</b>：数据基础设施不是技术炫技，而是把第 1 章的"可复现"落成别人能操作的步骤。它同时是本书与全球课程接轨最短的一块板——补上它，你的方志／档案小数据集才能从"课程作业"变成"可引用的数据成果"。</p></div>
+<div class="callout quote"><p><b>小练习 2.2（数据卡与最小标引）</b>：从课程项目池任选一个小样本（20 条方志条目或 5 张碑拓图），完成四步：</p><p>1. <b>写数据卡</b>：标题／创作者／年代／来源／许可／持久化标识（若暂无则写"拟申请"）／版本／引用格式，共 8 项；</p><p>2. <b>做一处最小标引</b>：给 5 条文本加 TEI 风格标签，或为 1 张图写 IIIF 式区域说明（哪一块、是什么、依据何在）；</p><p>3. <b>查一次关联</b>：在 Wikidata 或开放权威库中查一个人物／地名，记录"一致／不一致／查无"；</p><p>4. <b>逐项自查</b>：FAIR 与 CARE 各四项打勾，对做不到的一项写明原因。</p><p><b>产出</b>：一张数据卡 + 一段最小标引 + 一份自评。<b>量规</b>：标识与引用完整（30%）、标引能回原文（30%）、自评判断有据（40%）。<b>衔接</b>：这份数据卡将直接进入 13.5 的 About 页，是把作业变成可引用数据集的第一步。</p></div>
+<h3 class="sec-h" id="s29">2.9 本章小结与思考</h3>
 <p>用一句话收束本章：<b>人文数据的第一步，不是跑模型，而是认清它是谁、从哪来、能否取用。</b> 请带走三件事——</p>
-<ul><li><b>五种类型 + 三档结构化</b>：文本/图像/时空/关系/表格，结构化/半结构化/非结构化，类型决定能问的问题；</li><li><b>来源谱系三步</b>：原生数字、数字化副本、衍生数据，数字副本是代理不是原物；</li><li><b>合规红线</b>：先看许可与权限，再谈取用；涉在世社群先授权，closed 不抓取、不绕墙。</li></ul>
+<ul><li><b>五种类型 + 三档结构化</b>：文本/图像/时空/关系/表格，结构化/半结构化/非结构化，类型决定能问的问题；</li><li><b>来源谱系三步</b>：原生数字、数字化副本、衍生数据，数字副本是代理不是原物；</li><li><b>合规红线</b>：先看许可与权限，再谈取用；涉在世社群先授权，closed 不抓取、不绕墙。</li>
+<li><b>数据基础设施</b>：元数据、TEI、IIIF、关联数据、持久化标识与 FAIR／CARE，决定你的数据能否被别人复核与引用。</li></ul>
 <h4>思考题</h4>
 <ol><li>选一个你熟悉的人文材料，列出它的至少三种"数据化身"，并各写一句"这种化身能回答、另一种回答不了"的问题。</li><li>找一份声称"开放"的数据集，读它的许可条款，判断你在课程作业中能否商用、改编、再分发，依据分别是什么条款？</li><li>"数字化副本是代理而非原物"。在你关注的领域，这种代理会丢失哪些关键信息？这些信息丢失会让什么结论变得不可靠？</li></ol>
-<h3 class="sec-h" id="s29">2.9 学术前沿：国际与中文核心期刊文献实证</h3>
+<h3 class="sec-h" id="s210">2.10 学术前沿：国际与中文核心期刊文献实证</h3>
 <h4>外文文献实证</h4>
 <div class="callout frontier"><span class="f-tag">知识拓展</span><p>下表为通过 OpenAlex（开放学术图谱，聚合期刊/会议/预印本）、DBLP（CS 会议期刊，含 SIGIR/UIST/DH/IJDAR/EPIA）、arXiv（预印本）、CrossRef（期刊 DOI 元数据）、CORE（开放获取库）检索到的真实文献，按来源/被引排序，供延伸阅读与实验报告引用。</p>
 <table class="gtable"><thead><tr><th>来源</th><th>年份</th><th>标题（链接）</th><th>作者 / 场所</th></tr></thead><tbody><tr><td>CrossRef</td><td>2023</td><td><a href="https://doi.org/10.32614/cran.package.openmeteo">openmeteo: Retrieve Weather Data from the Open-Meteo API</a></td><td>CRAN: Contributed Packages（被引 10）</td></tr><tr><td>CrossRef</td><td>2021</td><td><a href="https://doi.org/10.5334/johd.22">A Collection of Swedish Diachronic Word Embedding Models Trained on Historical Newspaper Data</a></td><td>Journal of Open Humanities Data（被引 3）</td></tr><tr><td>CrossRef</td><td>2024</td><td><a href="https://doi.org/10.1016/j.ssaho.2024.100988">Predicting the feasibility of data collection for disability-related research in Sub-Saharan Africa</a></td><td>Social Sciences &amp; Humanities Open（被引 2）</td></tr><tr><td>CrossRef</td><td>2019</td><td><a href="https://doi.org/10.32614/cran.package.vancouvr">VancouvR: Access the 'City of Vancouver' Open Data API</a></td><td>CRAN: Contributed Packages</td></tr><tr><td>CrossRef</td><td>2022</td><td><a href="https://doi.org/10.32614/cran.package.openbanker">openbankeR: R Client for Querying the UK 'Open Banking' ('Open Data') API</a></td><td>CRAN: Contributed Packages</td></tr><tr><td>CrossRef</td><td>2016</td><td><a href="https://doi.org/10.32614/cran.package.cbsodatar">cbsodataR: Statistics Netherlands (CBS) Open Data API Client</a></td><td>CRAN: Contributed Packages</td></tr><tr><td>CrossRef</td><td>2021</td><td><a href="https://doi.org/10.32614/cran.package.rthingsboard">Rthingsboard: 'ThingsBoard' API</a></td><td>CRAN: Contributed Packages</td></tr><tr><td>CrossRef</td><td>2014</td><td><a href="https://doi.org/10.32614/cran.package.helsinki">helsinki: R Tools for Helsinki Open Data</a></td><td>CRAN: Contributed Packages</td></tr></tbody></table>
